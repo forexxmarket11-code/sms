@@ -1,0 +1,70 @@
+SMS FORWARDER — ANDROID STUDIO'DA ACHISH VA APK OLISH QO'LLANMASI
+====================================================================
+
+NIMA QILADI:
+Telefon 1'ga kelgan har bir SMS avtomatik ravishda sizning Telegram
+botingizga (kimdan, matn, vaqt bilan) yuboriladi.
+
+QADAM 1 — TELEGRAM BOT YARATISH (2 daqiqa)
+--------------------------------------------
+1. Telegram'da "@BotFather" ni toping va /start bosing.
+2. "/newbot" buyrug'ini yuboring.
+3. Bot uchun nom va username so'raydi — xohlagan nom bering.
+4. Sizga BOT TOKEN beriladi, masalan:
+   123456789:AAExampleTokenHere1234567890
+   Buni saqlab qo'ying.
+
+QADAM 2 — CHAT ID TOPISH
+--------------------------------------------
+1. Yangi yaratgan botingizga Telegram'da istalgan xabar yuboring
+   (masalan "salom").
+2. Brauzerda quyidagi manzilni oching (TOKEN o'rniga o'z tokeningizni
+   qo'ying):
+   https://api.telegram.org/botTOKEN/getUpdates
+3. Natijada "chat":{"id": 123456789, ...} kabi qism ko'rinadi.
+   Shu raqam — sizning CHAT ID'ingiz.
+   (Agar guruhga yubormoqchi bo'lsangiz, botni guruhga qo'shib, o'sha
+   guruhda xabar yozib, xuddi shu usulda ID'ni toping — guruh ID'lari
+   odatda "-100" bilan boshlanadi.)
+
+QADAM 3 — LOYIHANI ANDROID STUDIO'DA OCHISH
+--------------------------------------------
+1. Android Studio'ni o'rnating (agar yo'q bo'lsa): https://developer.android.com/studio
+2. Android Studio'ni oching -> "Open" -> ushbu ZIP'dan chiqargan
+   "SmsForwarder" papkasini tanlang.
+3. Android Studio avtomatik "Gradle Sync" qiladi (internet kerak,
+   bir necha daqiqa davom etishi mumkin). Agar Gradle wrapper fayllarini
+   so'rasa, "Use default Gradle wrapper" ni tanlang — Android Studio
+   o'zi tayyorlab beradi.
+4. Sync tugagach, yuqorida "Build" menyusidan:
+   Build -> Build Bundle(s) / APK(s) -> Build APK(s)
+5. Pastda "locate" link chiqadi — bosib APK faylni toping.
+   (Odatda: app/build/outputs/apk/debug/app-debug.apk)
+
+QADAM 4 — TELEFON 1'GA O'RNATISH
+--------------------------------------------
+1. APK faylni telefon 1'ga o'tkazing (Telegram, USB kabel yoki boshqa
+   usul bilan).
+2. Faylni oching -> "noma'lum manbadan o'rnatish"ga ruxsat bering ->
+   O'rnating.
+3. Ilovani oching. U SMS o'qish ruxsatini so'raydi — "Ruxsat berish"
+   deb bosing (bu SHART, aks holda SMS'lar forward bo'lmaydi).
+4. "Telegram Bot Token" va "Chat ID" maydonlariga QADAM 1 va 2'da
+   olgan qiymatlarni kiriting.
+5. "Saqlash" tugmasini bosing.
+6. "Test xabar yuborish" tugmasini bosib tekshiring — Telegram'da
+   test xabar kelishi kerak.
+7. Shundan keyin telefon 1'ga kelgan har bir SMS avtomatik Telegramga
+   tushadi.
+
+MUHIM ESLATMALAR:
+- Ilova doim fonda ishlashi uchun telefon sozlamalarida uni
+  "battery optimization" / batareya tejash ro'yxatidan chiqarib
+  qo'ying (aks holda ba'zi telefonlar uni fonda o'chirib qo'yishi
+  mumkin). Bu odatda: Sozlamalar -> Ilovalar -> SMS Forwarder ->
+  Battery -> "Unrestricted" yoki "Cheklanmagan".
+- Bot Token'ni hech kimga bermang — kim bu tokenni bilsa, o'sha
+  botdan xabar yubora oladi.
+- Agar telefon qayta ishga tushsa, ilovani qo'lda bir marta oching
+  (ba'zi telefon ishlab chiqaruvchilari background permission'ni
+  qayta tasdiqlashni talab qilishi mumkin).
